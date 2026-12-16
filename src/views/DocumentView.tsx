@@ -7,6 +7,7 @@ import { countFills, resolveSections, STATUS_LABEL, TYPE_LABEL } from '../lib/re
 import { DocPaper } from '../components/DocPaper';
 import { Icon } from '../components/Icon';
 import { go } from '../lib/router';
+import { inFrame } from '../lib/save';
 
 export function DocumentView({ id }: { id: string }) {
   const { state, docState, updateDoc } = useStore();
@@ -45,7 +46,7 @@ export function DocumentView({ id }: { id: string }) {
           <p>{doc.summary}</p>
         </div>
         <div className="btn-row">
-          <button className="btn" onClick={() => window.print()}><Icon name="print" /> Print / PDF</button>
+          {!inFrame() && <button className="btn" onClick={() => window.print()}><Icon name="print" /> Print / PDF</button>}
           <button className="btn" onClick={async () => (await import('../lib/exportZip')).downloadMarkdown(doc, state)}>Markdown</button>
           <button className="btn primary" onClick={word} disabled={busy}><Icon name="word" /> {busy ? 'Building…' : 'Download Word'}</button>
         </div>

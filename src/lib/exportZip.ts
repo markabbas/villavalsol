@@ -1,5 +1,5 @@
 import JSZip from 'jszip';
-import { saveAs } from 'file-saver';
+import { saveFile } from './save';
 import type { AppState, DocTemplate } from '../types';
 import { applicableDocs } from '../content/registry';
 import { blocksToMd, plain } from './markdown';
@@ -72,17 +72,16 @@ export const roadmapMarkdown = (state: AppState) => {
 };
 
 export const downloadDocx = async (doc: DocTemplate, state: AppState) => {
-  saveAs(await docxBlob(doc, state), docFileName(doc, 'docx'));
+  await saveFile(await docxBlob(doc, state), docFileName(doc, 'docx'));
 };
 
-export const downloadMarkdown = (doc: DocTemplate, state: AppState) => {
-  saveAs(new Blob([docMarkdown(doc, state)], { type: 'text/markdown;charset=utf-8' }), docFileName(doc, 'md'));
-};
+export const downloadMarkdown = (doc: DocTemplate, state: AppState) =>
+  saveFile(new Blob([docMarkdown(doc, state)], { type: 'text/markdown;charset=utf-8' }), docFileName(doc, 'md'));
 
 export const downloadCombined = async (state: AppState) => {
   const docs = applicableDocs(state.profile);
   const name = safeName(`${state.profile.companyName || 'Company'} - Management System Documentation`);
-  saveAs(await combinedDocxBlob(docs, state, 'Management System Documentation'), `${name}.docx`);
+  await saveFile(await combinedDocxBlob(docs, state, 'Management System Documentation'), `${name}.docx`);
 };
 
 export const downloadZip = async (state: AppState, opts: { markdown: boolean }, onProgress?: (n: number, total: number) => void) => {
@@ -121,5 +120,5 @@ export const downloadZip = async (state: AppState, opts: { markdown: boolean }, 
     ].join('\r\n'),
   );
   const blob = await zip.generateAsync({ type: 'blob' });
-  saveAs(blob, safeName(`${state.profile.companyName || 'Company'} - Certification Kit`) + '.zip');
+  await saveFile(blob, safeName(`${state.profile.companyName || 'Company'} - Certification Kit`) + '.zip');
 };

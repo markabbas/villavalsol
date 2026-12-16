@@ -42,7 +42,7 @@ export function Roadmap() {
                       {t.docs && (
                         <div style={{ marginTop: 6 }}>
                           {t.docs.filter((d) => docById(d)).map((d) => (
-                            <a key={d} className="doc-pill" href={`#/doc/${d}`} onClick={(e) => e.stopPropagation()} style={{ ['--c' as string]: 'var(--brand)' }}>
+                            <a key={d} className="doc-pill" href={`#doc-${d}`} onClick={(e) => e.stopPropagation()} style={{ ['--c' as string]: 'var(--brand)' }}>
                               <i /> {d} {docById(d)?.title}
                             </a>
                           ))}

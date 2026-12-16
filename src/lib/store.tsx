@@ -41,7 +41,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AppState>(load);
 
   useEffect(() => {
-    const t = setTimeout(() => localStorage.setItem(KEY, JSON.stringify(state)), 150);
+    const t = setTimeout(() => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(state));
+      } catch {
+        /* storage unavailable: keep working in memory */
+      }
+    }, 150);
     return () => clearTimeout(t);
   }, [state]);
 

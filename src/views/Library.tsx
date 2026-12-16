@@ -67,7 +67,7 @@ export function Library() {
                 const st = docState(d.id);
                 const needed = applicable.includes(d);
                 return (
-                  <a className="doc-row" key={d.id} href={`#/doc/${d.id}`} style={{ opacity: needed ? 1 : 0.5 }}>
+                  <a className="doc-row" key={d.id} href={`#doc-${d.id}`} style={{ opacity: needed ? 1 : 0.5 }}>
                     <span className="id">{d.id}</span>
                     <span style={{ minWidth: 0 }}>
                       <span className="t">{d.title}</span> {d.mandatory && <span className="tag must" title="Auditors will ask for this">Required</span>}{' '}
