@@ -1,4 +1,14 @@
-import type { AppState, Profile } from '../types';
+import type { AppState, KeyPeople, Profile } from '../types';
+
+export const emptyNames = (): KeyPeople => ({
+  projectManagers: '',
+  supervisors: '',
+  sheExpert: '',
+  preventionOfficer: '',
+  firstAiders: '',
+  purchasing: '',
+  internalAuditor: '',
+});
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -24,6 +34,7 @@ export const emptyProfile = (): Profile => ({
   usesTempWorkers: true,
   doesDesign: false,
   hasWorkshopOrYard: true,
+  names: emptyNames(),
   ohsProvider: '',
   certificationBody: '',
   targets: { iso9001: true, iso14001: true, iso45001: true, vca: 'vca2' },

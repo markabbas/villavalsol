@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { AppState, DocState, Profile } from '../types';
-import { emptyProfile, initialState } from '../data/defaults';
+import { emptyNames, emptyProfile, initialState } from '../data/defaults';
 
 const KEY = 'certbuilder.state.v1';
 
@@ -13,7 +13,12 @@ const load = (): AppState => {
     return {
       ...base,
       ...parsed,
-      profile: { ...emptyProfile(), ...(parsed.profile ?? {}), targets: { ...base.profile.targets, ...(parsed.profile?.targets ?? {}) } },
+      profile: {
+        ...emptyProfile(),
+        ...(parsed.profile ?? {}),
+        targets: { ...base.profile.targets, ...(parsed.profile?.targets ?? {}) },
+        names: { ...emptyNames(), ...(parsed.profile?.names ?? {}) },
+      },
     };
   } catch {
     return initialState();
@@ -71,7 +76,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         }),
       toggleTask: (id) => setState((s) => ({ ...s, tasks: { ...s.tasks, [id]: !s.tasks[id] } })),
       setOnboarded: (v) => setState((s) => ({ ...s, onboarded: v })),
-      importState: (imp) => setState({ ...initialState(), ...imp, profile: { ...emptyProfile(), ...imp.profile } }),
+      importState: (imp) =>
+        setState({ ...initialState(), ...imp, profile: { ...emptyProfile(), ...imp.profile, names: { ...emptyNames(), ...(imp.profile?.names ?? {}) } } }),
       reset: () => setState(initialState()),
     }),
     [state, docState],

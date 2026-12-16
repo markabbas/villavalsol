@@ -1,5 +1,5 @@
 import type { ChangeEvent, ReactNode } from 'react';
-import type { Profile, VcaLevel } from '../types';
+import type { KeyPeople, Profile, VcaLevel } from '../types';
 import { ACTIVITIES, CLIENT_TYPES, COUNTRIES, HAZARDS } from '../data/options';
 import { STANDARDS, VCA_LEVEL_LABEL } from '../data/standards';
 import { useStore } from '../lib/store';
@@ -161,6 +161,23 @@ export function ProfileStepForm({ step }: { step: ProfileStep }) {
         <Field label="QHSE coordinator title"><input {...text('qhseTitle')} /></Field>
         <Field label="Title used for project managers"><input {...text('projectManagerTitle')} /></Field>
         <Field label="Title used for site supervisors / foremen" hint="e.g. Site Supervisor, Uitvoerder, Foreman"><input {...text('supervisorTitle')} /></Field>
+        <div className="full" style={{ marginTop: 6 }}>
+          <h3 style={{ fontSize: 14 }}>Key people (optional)</h3>
+          <div className="hint" style={{ fontSize: 12, color: 'var(--muted)' }}>Names fill the roles table in PR-05. Leave a field empty to keep it as a highlighted field to complete later.</div>
+        </div>
+        {([
+          ['projectManagers', `${p.projectManagerTitle || 'Project manager'}(s)`, 'e.g. P. Abbas, K. Smit'],
+          ['supervisors', `${p.supervisorTitle || 'Site supervisor'}(s)`, ''],
+          ['sheExpert', 'SHE expert (internal or external)', 'e.g. A. Bakker (MVK), external adviser'],
+          ['preventionOfficer', 'Prevention officer (preventiemedewerker)', ''],
+          ['firstAiders', 'First aiders / emergency response officers', ''],
+          ['purchasing', 'Purchasing / office', ''],
+          ['internalAuditor', 'Internal auditor', 'Name or external auditor'],
+        ] as [keyof KeyPeople, string, string][]).map(([k, label, ph]) => (
+          <Field key={k} label={label}>
+            <input className="input" value={p.names?.[k] ?? ''} placeholder={ph} onChange={(e) => setProfile({ names: { ...p.names, [k]: e.target.value } })} />
+          </Field>
+        ))}
         <Field label="Occupational health service provider" full hint="Your arbodienst or occupational health provider (leave empty if not contracted yet)."><input {...text('ohsProvider')} /></Field>
       </div>
     );

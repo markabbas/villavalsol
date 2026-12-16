@@ -13,6 +13,16 @@ export interface Targets {
   vca: VcaLevel;
 }
 
+export interface KeyPeople {
+  projectManagers: string;
+  supervisors: string;
+  sheExpert: string;
+  preventionOfficer: string;
+  firstAiders: string;
+  purchasing: string;
+  internalAuditor: string;
+}
+
 /** Everything the generator needs to know about the company. */
 export interface Profile {
   companyName: string;
@@ -43,6 +53,8 @@ export interface Profile {
   usesTempWorkers: boolean;
   doesDesign: boolean;
   hasWorkshopOrYard: boolean;
+  /** Names of the people in key roles (optional; empty fields stay as fill-in fields). */
+  names: KeyPeople;
   /** External OH&S / occupational health service provider (arbodienst). */
   ohsProvider: string;
   /** Name of the certification body you intend to use (optional). */
