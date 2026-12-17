@@ -1,11 +1,21 @@
 import {
-  AlignmentType, BorderStyle, Document, Footer, Header, ImageRun, LevelFormat, Packer, PageBreak, PageNumber,
+  AlignmentType, BorderStyle, Tab, TabStopType, Document, Footer, Header, ImageRun, LevelFormat, Packer, PageBreak, PageNumber,
   Paragraph, ShadingType, Table, TableCell, TableRow, TextRun, WidthType, type ISectionOptions,
 } from 'docx';
 import type { AppState, Block, DocTemplate, Section } from '../types';
 import { inlineRuns } from './markdown';
 import { docMeta, fmtDate, resolveSections } from './resolve';
 import { defaultDocState } from './store';
+import { getPublisher, publisherPng } from '../branding/publisher';
+
+/** Text width of an A4 page with the margins used below, for right-aligned tab stops. */
+const TEXT_WIDTH = 11906 - 2 * 1100;
+
+const pubRun = (bytes: Uint8Array | null, height: number) => {
+  const pub = getPublisher();
+  if (!pub || !bytes) return null;
+  return new ImageRun({ type: 'png', data: bytes, transformation: { width: Math.round(height * pub.ratio), height }, altText: { name: pub.name, title: pub.name, description: `${pub.name} logo` } });
+};
 
 const FONT = 'Calibri';
 const hex = (c: string) => (c || '#262563').replace('#', '').toUpperCase();
@@ -122,7 +132,7 @@ const controlTable = (doc: DocTemplate, state: AppState, brand: string) => {
   });
 };
 
-const docSection = (doc: DocTemplate, sections: Section[], state: AppState): ISectionOptions => {
+const docSection = (doc: DocTemplate, sections: Section[], state: AppState, pubBytes: Uint8Array | null): ISectionOptions => {
   const p = state.profile;
   const brand = hex(p.brandColor);
   const logo = p.logoDataUrl ? dataUrlToImage(p.logoDataUrl) : null;
@@ -168,11 +178,13 @@ const docSection = (doc: DocTemplate, sections: Section[], state: AppState): ISe
       default: new Header({
         children: [
           new Paragraph({
-            alignment: AlignmentType.RIGHT,
+            alignment: AlignmentType.LEFT,
+            tabStops: [{ type: TabStopType.RIGHT, position: TEXT_WIDTH }],
             border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: 'D1D5DB', space: 4 } },
             children: [
               ...(logo ? [new ImageRun({ type: logo.type, data: logo.bytes, transformation: { width: 90, height: 30 } }), new TextRun({ text: '   ' })] : []),
               new TextRun({ text: `${p.companyName || ''}  |  ${doc.id} ${doc.title}  |  Rev. ${ds.revision}`, font: FONT, size: 16, color: '6B7280' }),
+              ...(pubRun(pubBytes, 16) ? [new TextRun({ children: [new Tab()] }), pubRun(pubBytes, 16)!] : []),
             ],
           }),
         ],
@@ -217,7 +229,8 @@ const makeDocument = (sections: ISectionOptions[], title: string) =>
 
 export const docxBlob = async (doc: DocTemplate, state: AppState) => {
   listInstance = 1;
-  const d = makeDocument([docSection(doc, resolveSections(doc, state), state)], `${doc.id} ${doc.title}`);
+  const pubBytes = await publisherPng();
+  const d = makeDocument([docSection(doc, resolveSections(doc, state), state, pubBytes)], `${doc.id} ${doc.title}`);
   return Packer.toBlob(d);
 };
 
@@ -226,8 +239,11 @@ export const combinedDocxBlob = async (docs: DocTemplate[], state: AppState, tit
   listInstance = 1;
   const p = state.profile;
   const brand = hex(p.brandColor);
+  const pubBytes = await publisherPng();
+  const coverLogo = pubRun(pubBytes, 40);
   const cover: ISectionOptions = {
     children: [
+      ...(coverLogo ? [new Paragraph({ alignment: AlignmentType.RIGHT, children: [coverLogo] })] : []),
       new Paragraph({ spacing: { before: 3000 }, children: [new TextRun({ text: p.companyName || 'Company name', font: FONT, size: 48, bold: true, color: brand })] }),
       new Paragraph({ spacing: { before: 200 }, children: [new TextRun({ text: title, font: FONT, size: 32, color: '374151' })] }),
       new Paragraph({ spacing: { before: 200 }, children: [new TextRun({ text: `Issued ${fmtDate(p.issueDate)}`, font: FONT, size: 22, color: '6B7280' })] }),
@@ -236,6 +252,6 @@ export const combinedDocxBlob = async (docs: DocTemplate[], state: AppState, tit
       new Paragraph({ children: [new PageBreak()] }),
     ],
   };
-  const d = makeDocument([cover, ...docs.map((doc) => docSection(doc, resolveSections(doc, state), state))], title);
+  const d = makeDocument([cover, ...docs.map((doc) => docSection(doc, resolveSections(doc, state), state, pubBytes))], title);
   return Packer.toBlob(d);
 };

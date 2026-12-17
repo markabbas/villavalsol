@@ -227,6 +227,8 @@ textarea.input { resize: vertical; min-height: 80px; }
 @media (max-width: 760px) { .paper { padding: 24px 18px; } }
 .paper .p-company { color: var(--muted); font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .paper .p-company img { max-height: 34px; max-width: 140px; }
+.paper .p-co { display: flex; align-items: center; gap: 10px; }
+.paper .p-company img.p-pub { height: 22px; width: auto; max-width: 120px; }
 .paper .p-title { font-size: 24px; font-weight: 750; color: var(--doc-brand); margin: 8px 0 16px; letter-spacing: -0.3px; }
 .ctl { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 24px; }
 .ctl td { border: 1px solid #d5dae1; padding: 5px 9px; }

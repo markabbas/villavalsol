@@ -5,6 +5,7 @@ import { docMeta, fmtDate, resolveSections } from '../lib/resolve';
 import { blocksToMd } from '../lib/markdown';
 import { Inline } from './Inline';
 import { Icon } from './Icon';
+import { getPublisher } from '../branding/publisher';
 
 function BlockView({ b }: { b: Block }) {
   switch (b.t) {
@@ -97,12 +98,16 @@ export function DocPaper({ doc, editable = false }: { doc: DocTemplate; editable
   const sections = resolveSections(doc, state);
   const originals = editable ? doc.build(p) : [];
   const m = docMeta(doc, p, ds);
+  const pub = getPublisher();
 
   return (
     <article className="paper" style={{ ['--doc-brand' as string]: p.brandColor || '#262563' }}>
       <div className="p-company">
-        <span>{p.companyName || 'Your company name'}</span>
-        {p.logoDataUrl && <img src={p.logoDataUrl} alt="" />}
+        <span className="p-co">
+          {p.logoDataUrl && <img src={p.logoDataUrl} alt="" />}
+          <span>{p.companyName || 'Your company name'}</span>
+        </span>
+        {pub && <img className="p-pub" src={pub.logoSvgUrl} alt={pub.name} />}
       </div>
       <div className="p-title">{doc.id}&nbsp; {doc.title}</div>
       <table className="ctl">
