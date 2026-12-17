@@ -12,7 +12,7 @@ construction company needs for certification against:
 
 Answer a short questionnaire about your company: country, activities, high-risk work, role titles,
 use of subcontractors and temporary workers, and which certificates you want. CertBuilder then
-writes about 60 tailored documents:
+writes about 70 tailored documents:
 
 - **Manual & policies**: the management system manual, QHSE policy, alcohol & drugs policy, golden rules & stop-work authority
 - **Procedures** (31): context, risks & opportunities, legal register, objectives, roles, management of change,
@@ -75,3 +75,8 @@ Certification bodies check that you really work the way your documents say, usua
 three months of records, an internal audit and a management review. Requirement texts in this tool are
 paraphrased. Check clause numbers against your purchased copies of the ISO standards, and check VCA question
 numbers and must-questions against the official SSVV VCA 2026/6.1 checklist.
+
+## Branding
+
+The app uses the BizzMine colour scheme: navy-indigo `#262563` / `#1a1947`, sky blue `#1bc3ff` / `#009bd6` and orange `#ff8f2d` / `#cd7324`, with Nunito for headings and Inter for body text.
+All app colours are theme variables at the top of `src/index.css`. The colour of the generated documents is set per company in the profile (Branding & dates).

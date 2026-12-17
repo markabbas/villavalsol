@@ -17,7 +17,7 @@ export function Dashboard() {
   const nextTasks = rp.phases.flatMap((ph) => ph.tasks.map((t) => ({ ...t, phase: ph.title }))).filter((t) => !state.tasks[t.id]).slice(0, 5);
   const gaps = cov.reduce((a, c) => a + c.gaps, 0);
 
-  const colors = { draft: '#cbd5e1', review: '#f59e0b', approved: '#3b82f6', implemented: '#059669' } as const;
+  const colors = { draft: '#c6c7dd', review: '#ff8f2d', approved: '#1bc3ff', implemented: '#0a8200' } as const;
 
   return (
     <div className="page">

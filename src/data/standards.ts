@@ -550,13 +550,13 @@ const byClause = (list: Requirement[]) =>
 export const STANDARDS: StandardDef[] = [
   {
     id: 'iso9001', code: 'ISO 9001', name: 'Quality management', short: 'Quality', edition: 'ISO 9001:2026',
-    color: '#2563eb',
+    color: '#262563',
     note: 'ISO 9001:2026 replaces ISO 9001:2015, with a transition period of about three years. New certifications should target the 2026 edition. Check the clause numbers against your copy of the standard.',
     requirements: byClause(iso9001Reqs),
   },
   {
     id: 'iso14001', code: 'ISO 14001', name: 'Environmental management', short: 'Environment', edition: 'ISO 14001:2026',
-    color: '#059669',
+    color: '#0a8200',
     note: 'ISO 14001:2026 was published in April 2026 and is followed by a three-year transition. It adds a clause on planning changes (6.3) and puts more weight on environmental conditions such as climate, biodiversity and resources.',
     requirements: byClause(iso14001Reqs),
   },
@@ -568,7 +568,7 @@ export const STANDARDS: StandardDef[] = [
   },
   {
     id: 'vca', code: 'VCA', name: 'SHE Checklist Contractors (VCA / SCC)', short: 'VCA', edition: 'VCA 2026/6.1',
-    color: '#d97706',
+    color: '#ff8f2d',
     note: 'VCA 2026/6.1 has applied to all company audits since 1 July 2026. It puts more emphasis on leadership, safety culture and behaviour, legislation tracking, internal audits and responsibility across the supply chain. The 12 themes shown here follow the familiar VCA chapter structure. Always check the question numbers and the must-questions for each level against the official SSVV checklist.',
     requirements: vcaReqs,
   },

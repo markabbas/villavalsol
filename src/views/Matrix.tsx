@@ -5,7 +5,7 @@ import { coverage } from '../lib/readiness';
 import { STATUS_LABEL } from '../lib/resolve';
 import { Icon } from '../components/Icon';
 
-const statusColor = { draft: '#94a3b8', review: '#f59e0b', approved: '#3b82f6', implemented: '#059669' } as const;
+const statusColor = { draft: '#9a9ac0', review: '#ff8f2d', approved: '#1bc3ff', implemented: '#0a8200' } as const;
 
 export function Matrix() {
   const { state, docState } = useStore();

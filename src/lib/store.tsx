@@ -10,7 +10,7 @@ const load = (): AppState => {
     if (!raw) return initialState();
     const parsed = JSON.parse(raw) as Partial<AppState>;
     const base = initialState();
-    return {
+    const merged: AppState = {
       ...base,
       ...parsed,
       profile: {
@@ -20,6 +20,9 @@ const load = (): AppState => {
         names: { ...emptyNames(), ...(parsed.profile?.names ?? {}) },
       },
     };
+    // Move projects still on the previous default document colour to the BizzMine scheme.
+    if (!parsed.profile?.brandColor || parsed.profile.brandColor === '#1f4e79') merged.profile.brandColor = emptyProfile().brandColor;
+    return merged;
   } catch {
     return initialState();
   }

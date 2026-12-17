@@ -40,7 +40,7 @@ export const emptyProfile = (): Profile => ({
   targets: { iso9001: true, iso14001: true, iso45001: true, vca: 'vca2' },
   issueDate: today(),
   reviewMonths: 12,
-  brandColor: '#1f4e79',
+  brandColor: '#262563',
   logoDataUrl: '',
 });
 

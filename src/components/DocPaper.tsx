@@ -99,7 +99,7 @@ export function DocPaper({ doc, editable = false }: { doc: DocTemplate; editable
   const m = docMeta(doc, p, ds);
 
   return (
-    <article className="paper" style={{ ['--doc-brand' as string]: p.brandColor || '#1f4e79' }}>
+    <article className="paper" style={{ ['--doc-brand' as string]: p.brandColor || '#262563' }}>
       <div className="p-company">
         <span>{p.companyName || 'Your company name'}</span>
         {p.logoDataUrl && <img src={p.logoDataUrl} alt="" />}

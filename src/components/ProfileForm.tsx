@@ -85,10 +85,10 @@ export function ProfileStepForm({ step }: { step: ProfileStep }) {
             );
           })}
         </div>
-        <div className="card card-pad" style={{ borderColor: p.targets.vca !== 'none' ? '#d97706' : undefined }}>
+        <div className="card card-pad" style={{ borderColor: p.targets.vca !== 'none' ? '#ff8f2d' : undefined }}>
           <div className="btn-row" style={{ justifyContent: 'space-between' }}>
             <div>
-              <h3 style={{ color: '#d97706' }}>VCA (Safety, Health & Environment Checklist for Contractors)</h3>
+              <h3 style={{ color: '#cd7324' }}>VCA (Safety, Health & Environment Checklist for Contractors)</h3>
               <div className="sub">VCA 2026/6.1. Choose VCA* if you work without subcontractors, VCA** if you are a main contractor who subcontracts, and VCA Petrochemie for petrochemical sites.</div>
             </div>
           </div>
@@ -202,7 +202,7 @@ export function ProfileStepForm({ step }: { step: ProfileStep }) {
       <Field label="House colour" hint="Used for headings and table headers.">
         <div className="btn-row">
           <input type="color" value={p.brandColor} onChange={(e) => setProfile({ brandColor: e.target.value })} style={{ width: 48, height: 34, border: 0, background: 'none' }} />
-          {['#1f4e79', '#0f766e', '#7c2d12', '#334155', '#b45309', '#4338ca'].map((c) => (
+          {['#262563', '#009bd6', '#1a1947', '#cd7324', '#334155', '#0c6003'].map((c) => (
             <button key={c} onClick={() => setProfile({ brandColor: c })} style={{ width: 24, height: 24, borderRadius: 6, background: c, border: p.brandColor === c ? '2px solid #111' : '1px solid #ddd', cursor: 'pointer' }} aria-label={c} />
           ))}
         </div>

@@ -8,7 +8,7 @@ import { docMeta, fmtDate, resolveSections } from './resolve';
 import { defaultDocState } from './store';
 
 const FONT = 'Calibri';
-const hex = (c: string) => (c || '#1f4e79').replace('#', '').toUpperCase();
+const hex = (c: string) => (c || '#262563').replace('#', '').toUpperCase();
 
 const runs = (text: string, opts: { size?: number; color?: string; bold?: boolean } = {}) =>
   inlineRuns(text).map(
@@ -53,8 +53,8 @@ const blockToDocx = (b: Block, brand: string): (Paragraph | Table)[] => {
       return [
         new Paragraph({
           spacing: { before: 80, after: 120 },
-          shading: { type: ShadingType.CLEAR, color: 'auto', fill: 'FFF7E6' },
-          border: { left: { style: BorderStyle.SINGLE, size: 18, color: 'D97706', space: 8 } },
+          shading: { type: ShadingType.CLEAR, color: 'auto', fill: 'EBF4F7' },
+          border: { left: { style: BorderStyle.SINGLE, size: 18, color: '1BC3FF', space: 8 } },
           children: runs(b.text, { size: 19 }),
         }),
       ];

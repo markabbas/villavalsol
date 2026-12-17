@@ -43,11 +43,11 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
             <div className="grid g3 mb">
               {[
                 ['1', 'Profile', 'Tell us about your company, work and risks.'],
-                ['2', 'Generate & tailor', 'About 60 documents, written for your situation. Edit any section.'],
+                ['2', 'Generate & tailor', 'About 70 documents, written for your situation. Edit any section.'],
                 ['3', 'Implement & certify', 'Follow the roadmap, collect records and pass the audit.'],
               ].map(([n, t, d]) => (
                 <div key={n} className="card card-pad">
-                  <div className="kpi"><div className="num" style={{ color: 'var(--accent)' }}>{n}</div><div><b>{t}</b><div className="lbl">{d}</div></div></div>
+                  <div className="kpi"><div className="num" style={{ color: 'var(--cta)' }}>{n}</div><div><b>{t}</b><div className="lbl">{d}</div></div></div>
                 </div>
               ))}
             </div>
